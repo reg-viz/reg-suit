@@ -53,7 +53,9 @@ export class S3PublisherPlugin extends AbstractPublisher implements PublisherPlu
 
   publish(key: string) {
     return this.publishInternal(key).then(({ indexFile }) => {
-      const reportUrl = indexFile && `https://${this.getBucketDomain()}/${this.resolveInBucket(key)}/${indexFile.path}`;
+      const domain = this.getBucketDomain().replace(/\/$/, "");
+      const origin = /^https?:\/\//i.test(domain) ? domain : `https://${domain}`;
+      const reportUrl = indexFile && `${origin}/${this.resolveInBucket(key)}/${indexFile.path}`;
       return { reportUrl };
     });
   }
