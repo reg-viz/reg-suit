@@ -8,7 +8,7 @@
   "main": "lib/index.js",
   "scripts": {
     "prepublish": "tsc -p tsconfig.build.json",
-    "test": "echo skip"
+    "test": "ts-node e2e/script.ts"
   },
   "keywords": [
     "reg",
