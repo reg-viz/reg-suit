@@ -1,7 +1,7 @@
 import { createLogger } from "reg-suit-util";
 import { GcsPublisherPlugin } from "../lib/gcs-publisher-plugin";
 import { GcsBucketPreparer } from "../lib/gcs-bucket-preparer";
-import glob from "glob";
+import { globSync } from "glob";
 import assert from "assert";
 import { Storage } from "@google-cloud/storage";
 
@@ -60,7 +60,7 @@ async function case1() {
     });
     await plugin.fetch("abcdef12345");
 
-    const list = glob.sync("dir_b/sample01.png", { cwd: dirsB.base });
+    const list = globSync("dir_b/sample01.png", { cwd: dirsB.base });
     assert.equal(list[0], "dir_b/sample01.png");
     logger.info(reportUrl);
     await after(bucketName);

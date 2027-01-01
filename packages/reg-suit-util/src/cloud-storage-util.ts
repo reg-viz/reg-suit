@@ -2,7 +2,7 @@ import path from "path";
 import { PluginLogger, WorkingDirectoryInfo } from "reg-suit-interface";
 
 import { lookup } from "mime-types";
-import glob from "glob";
+import { glob } from "glob";
 import _ from "lodash";
 
 export type FileItem = {
@@ -42,22 +42,13 @@ export abstract class AbstractPublisher {
   protected abstract getBucketRootDir(): string | undefined;
 
   protected createList(): Promise<FileItem[]> {
-    return new Promise<string[]>((resolve, reject) => {
-      glob(
-        this.getLocalGlobPattern() || DEFAULT_PATTERN,
-        {
-          cwd: this.getWorkingDirs().base,
-          nodir: true,
-        },
-        (err, list) => {
-          if (err) {
-            return reject(err);
-          }
-          resolve(list);
-        },
-      );
+    return glob(this.getLocalGlobPattern() || DEFAULT_PATTERN, {
+      cwd: this.getWorkingDirs().base,
+      nodir: true,
+      posix: true,
     }).then(files => {
       return files
+        .sort((a, b) => a.localeCompare(b, "en"))
         .map(f => {
           const mimeType = lookup(f) || "unknown";
           return {
