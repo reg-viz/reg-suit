@@ -1,3 +1,4 @@
+import fs from "fs";
 import path from "path";
 import {
   CoreConfig,
@@ -11,7 +12,6 @@ import {
   ComparisonResult,
 } from "reg-suit-interface";
 import { EventEmitter } from "events";
-import { rimrafSync } from "rimraf";
 
 import { copyImagesSync } from "./copy-image-sync";
 
@@ -100,7 +100,7 @@ export class RegProcessor {
     const json = path.join(this._directoryInfo.workingDirs.base, "out.json");
     const report = path.join(this._directoryInfo.workingDirs.base, "index.html");
     const ximgdiffConf = this._config.ximgdiff || { invocationType: "cli" };
-    rimrafSync(actualDir);
+    fs.rmSync(actualDir, { recursive: true, force: true });
     copyImagesSync(this._directoryInfo.userDirs.actualDir, actualDir);
     const emitter = compare({
       actualDir,

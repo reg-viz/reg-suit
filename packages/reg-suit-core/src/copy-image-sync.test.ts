@@ -1,11 +1,10 @@
 import path from "path";
 import fs from "fs";
-import { rimrafSync } from "rimraf";
 import { copyImagesSync } from "./copy-image-sync";
 describe(copyImagesSync, () => {
   beforeAll(() => {
-    rimrafSync(path.join(__dirname, "testing/copy-image-fixture/dist/dir-flat"));
-    rimrafSync(path.join(__dirname, "testing/copy-image-fixture/dist/dir-nested"));
+    fs.rmSync(path.join(__dirname, "testing/copy-image-fixture/dist/dir-flat"), { recursive: true, force: true });
+    fs.rmSync(path.join(__dirname, "testing/copy-image-fixture/dist/dir-nested"), { recursive: true, force: true });
   });
 
   it("should copy files from flat dir", () => {

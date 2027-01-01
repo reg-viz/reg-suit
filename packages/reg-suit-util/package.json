@@ -25,14 +25,13 @@
   "dependencies": {
     "@types/cli-progress": "^3.8.0",
     "@types/cli-spinner": "^0.2.0",
-    "@types/glob": "^8.0.0",
     "@types/lodash": "^4.14.161",
     "@types/mime-types": "^2.1.0",
     "@types/mkdirp": "^1.0.1",
     "chalk": "^4.1.0",
     "cli-progress": "^3.8.2",
     "cli-spinner": "^0.2.6",
-    "glob": "^7.1.6",
+    "glob": "^15.0.0",
     "lodash": "^4.17.20",
     "mime-types": "^2.1.27",
     "mkdirp": "^1.0.4"

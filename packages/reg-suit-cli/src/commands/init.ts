@@ -6,7 +6,6 @@ import { CliOptions } from "../cli-options";
 
 import install from "./install";
 import prepare from "./prepare";
-import packageUtil from "../package-util";
 import getRegCore from "../get-reg-core";
 
 function init(options: CliOptions) {
@@ -27,20 +26,12 @@ function init(options: CliOptions) {
           const { actualDir } = core.getDirectoryInfo().userDirs;
           core.logger.info("Initialization ended successfully \u2728");
           if (copyFromSample) {
-            const fromDir = packageUtil.checkInstalled("reg-cli");
-            if (fromDir) {
-              return Promise.all(
-                ["actual"].map(name => {
-                  const fromPath = path.join(fromDir, "report", "sample", name, "sample.png");
-                  const toPath = path.join(actualDir, "sample.png");
-                  return cpFile(fromPath, toPath).then(() => {
-                    core.logger.verbose(`Copied file from ${fromPath} to ${toPath}.`);
-                  });
-                }),
-              ).then(() => {
-                core.logger.info("Execute 'reg-suit run' \u2B50");
-              });
-            }
+            const fromPath = path.join(__dirname, "..", "..", "sample", "sample.png");
+            const toPath = path.join(actualDir, "sample.png");
+            return cpFile(fromPath, toPath).then(() => {
+              core.logger.verbose(`Copied file from ${fromPath} to ${toPath}.`);
+              core.logger.info("Execute 'reg-suit run' \u2B50");
+            });
           } else {
             core.logger.info(`Put your images files into ${actualDir}.`);
           }
