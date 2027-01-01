@@ -1,4 +1,4 @@
-import { v4 as uuid } from "uuid";
+import { randomUUID } from "crypto";
 import { PluginPreparer, PluginCreateOptions, PluginLogger } from "reg-suit-interface";
 import { PluginConfig } from "./gcs-publisher-plugin";
 import { Storage } from "@google-cloud/storage";
@@ -45,7 +45,7 @@ export class GcsBucketPreparer implements PluginPreparer<SetupInquireResult, Plu
         bucketName: ir.bucketName as string,
       });
     } else {
-      const id = uuid();
+      const id = randomUUID();
       const bucketName = `${BUCKET_PREFIX}-${id}`;
       if (config.noEmit) {
         this._logger.info(`Skip to create GCS bucket ${bucketName} because noEmit option.`);

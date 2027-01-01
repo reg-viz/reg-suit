@@ -20,8 +20,7 @@
   "license": "MIT",
   "dependencies": {
     "reg-cli": "^0.18.5",
-    "reg-suit-util": "^0.14.3",
-    "rimraf": "^5.0.1"
+    "reg-suit-util": "^0.14.3"
   },
   "devDependencies": {
     "@types/jest": "29.5.13",
